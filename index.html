@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TikTok Cutter — нарезка видео в клипы для TikTok</title>
+<meta name="description" content="TikTok Cutter находит смешные, интересные и обучающие моменты в длинном видео и режет их в вертикальные клипы 9:16 с субтитрами. Скачать для Windows, Android и iPhone.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TikTok Cutter — нарезка видео в клипы для TikTok">
+<meta property="og:description" content="Загрузи длинное видео — получи готовые вертикальные клипы с субтитрами.">
+<meta name="theme-color" content="#ff3b6b">
+<link rel="icon" href="downloads/icon.png">
+<link rel="apple-touch-icon" href="downloads/icon.png">
+<style>
+:root{--bg:#fbf7f4;--fg:#1b1620;--mut:#6b6275;--card:#fff;--line:#e8dfe6;--acc:#ff3b6b;--fun:#ffb020;--int:#ff4d7a;--edu:#1fb8d6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0b12;--fg:#f4eff7;--mut:#a79eb3;--card:#17121d;--line:#2a2233;--acc:#ff4d7a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e0b12;--fg:#f4eff7;--mut:#a79eb3;--card:#17121d;--line:#2a2233;--acc:#ff4d7a;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:14px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.02em;font-size:18px}.logo b{color:var(--acc)}.logo .mark{width:30px;height:30px;border-radius:9px;flex:0 0 auto;display:grid;place-items:center;background:linear-gradient(135deg,#ff4d7a 0%,#8b5cf6 52%,#22d3ee 115%);box-shadow:0 6px 16px rgba(255,77,122,.35)}.logo .mark svg{width:19px;height:19px;display:block}
+nav a{color:var(--mut);text-decoration:none;font-size:14px;margin-left:18px}
+.hero{padding:36px 0 20px;text-align:center}
+h1{font-size:clamp(34px,6.4vw,64px);line-height:1.05;letter-spacing:-.035em;margin:0 0 16px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--fun),var(--int),var(--edu));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:600px;margin:0 auto 26px;color:var(--mut);font-size:18px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:#fff;border:0;border-radius:14px;padding:15px 26px;font-weight:700;font-size:16px;font-family:inherit;text-decoration:none;cursor:pointer;box-shadow:0 10px 30px -10px var(--acc);text-align:center}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--fg);border:1.5px solid var(--line);box-shadow:none}
+.btn.ghost:hover{filter:none;border-color:var(--acc);color:var(--acc)}
+.btn .ic{font-size:19px;line-height:1}
+.sub{display:block;margin-top:10px;color:var(--mut);font-size:13px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:center}
+/* app mockup */
+.app{margin:38px auto 0;max-width:900px;background:#14101a;border:1px solid #2d2438;border-radius:14px;overflow:hidden;text-align:left;color:#f1ecf5;box-shadow:0 40px 80px -30px rgba(255,59,107,.35)}
+.bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#1b1522;border-bottom:1px solid #2d2438;font-size:13px;color:#a79eb3}
+.bar i{width:11px;height:11px;border-radius:50%;background:#3a3046}.bar span{margin-left:8px}
+.body{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;padding:16px}
+.vid{background:#0b0910;border-radius:10px;aspect-ratio:16/9;display:grid;place-items:center;position:relative;overflow:hidden;background-image:radial-gradient(circle at 30% 30%,#3a1e3f,transparent 60%),radial-gradient(circle at 75% 70%,#12354a,transparent 55%)}
+.play{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:22px}
+.tl{margin-top:14px;height:34px;border-radius:8px;background:#221a2b;position:relative}
+.seg{position:absolute;top:5px;bottom:5px;border-radius:5px;opacity:.55;transition:.2s;cursor:pointer}
+.seg.on{opacity:1;box-shadow:0 0 0 2px #fff3}
+.f{background:var(--fun)}.i{background:var(--int)}.e{background:var(--edu)}
+.legend{display:flex;gap:14px;margin-top:10px;font-size:12px;color:#a79eb3;flex-wrap:wrap}
+.legend b{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+.list{display:flex;flex-direction:column;gap:8px}
+.list h4{margin:0 0 2px;font-size:13px;color:#a79eb3;font-weight:600}
+.clip{display:flex;gap:10px;align-items:center;background:#1d1626;border:1px solid transparent;border-radius:10px;padding:9px;cursor:pointer;width:100%;text-align:left;color:inherit;font:inherit}
+.clip.on{border-color:#ffffff40;background:#251c30}
+.th{width:30px;height:46px;border-radius:5px;flex:none}
+.clip small{display:block;color:#a79eb3;font-size:12px}.clip strong{font-size:14px}
+.exp{margin-top:auto;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:11px;font-weight:700;font-size:14px;font-family:inherit}
+.cap{text-align:center;color:var(--mut);font-size:12.5px;margin-top:12px}
+section{padding:64px 0 8px}
+h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.03em;margin:0 0 8px;line-height:1.1}
+.s{color:var(--mut);margin:0 0 28px;max-width:620px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card .d{width:38px;height:38px;border-radius:11px;margin-bottom:14px}
+.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--mut);font-size:15px}
+.n{font-weight:800;font-size:13px;color:var(--acc);letter-spacing:.08em}
+/* ------- скачать ------- */
+.dl3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.dlc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px;position:relative}
+.dlc.main{border-color:var(--acc);box-shadow:0 20px 50px -30px var(--acc)}
+.dlc .os{font-size:30px;line-height:1;margin-bottom:2px}
+.dlc h3{margin:0;font-size:19px;letter-spacing:-.01em}
+.dlc .why{margin:0;color:var(--mut);font-size:14px;line-height:1.45;flex:1}
+.dlc .btn{width:100%;justify-content:center;padding:14px 18px;font-size:15px}
+.dlc .meta{color:var(--mut);font-size:12.5px;text-align:center}
+.dlc .tag{position:absolute;top:14px;right:14px;background:var(--acc);color:#fff;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:99px;letter-spacing:.02em}
+.note{color:var(--mut);font-size:13px;margin:16px 0 0;max-width:760px}
+.note b{color:var(--fg)}
+.ios-note{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:16px;color:var(--mut);font-size:14px;display:flex;gap:12px;align-items:flex-start}
+.ios-note .i{font-size:20px;line-height:1.2}
+.ios-note b{color:var(--fg)}
+.req{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.req span{font-size:12.5px;border:1px solid var(--line);border-radius:99px;padding:4px 11px;color:var(--mut)}
+/* ------- шаги установки ------- */
+.inst{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px}
+.inst .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.inst h3{margin:0 0 10px;font-size:17px;display:flex;align-items:center;gap:8px}
+.inst ol{margin:0;padding-left:20px;color:var(--mut);font-size:14.5px}
+.inst li{margin:6px 0}.inst li b{color:var(--fg)}
+.inst code{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:13px}
+/* ------- тарифы ------- */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:780px}
+.plan{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column}
+.plan.pro{border-color:var(--acc);box-shadow:0 20px 50px -28px var(--acc)}
+.plan h3{margin:0;font-size:20px}
+.price{font-size:46px;font-weight:800;letter-spacing:-.03em;margin:8px 0 16px}
+.plan ul{list-style:none;margin:0 0 26px;padding:0;color:var(--mut);font-size:15px}
+.plan li{padding:5px 0 5px 26px;position:relative}.plan li:before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:800}
+.plan .btn{margin-top:auto;justify-content:center;width:100%}
+.plan:not(.pro) .btn{background:transparent;color:var(--fg);border:1.5px solid var(--line);box-shadow:none}
+.tag{position:absolute;top:18px;right:18px;background:var(--acc);color:#fff;font-size:12px;font-weight:800;padding:3px 11px;border-radius:99px}
+/* ------- модалка ------- */
+.modal{position:fixed;inset:0;background:rgba(10,6,14,.6);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.modal.show{opacity:1;pointer-events:auto}
+.mb{position:relative;width:100%;max-width:430px;max-height:92vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;transform:translateY(16px) scale(.98);transition:transform .25s}
+.modal.show .mb{transform:none}
+.mb .x{position:absolute;top:12px;right:14px;border:0;background:none;color:var(--mut);font-size:26px;line-height:1;cursor:pointer}
+.ml{color:var(--mut);font-size:13px;margin-bottom:4px}
+.mb h3{margin:0 0 14px;font-size:22px}
+.steps-ios{margin:0;padding-left:22px;color:var(--mut);font-size:14.5px}
+.steps-ios li{margin:10px 0}
+.steps-ios b{color:var(--fg)}
+.steps-ios code{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:13px;word-break:break-all}
+.share-ic{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;border:1.5px solid currentColor;font-size:11px;vertical-align:-4px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);margin-bottom:20px}
+.tot b{font-size:30px;letter-spacing:-.02em}
+[hidden]{display:none!important}
+.contact{text-align:center;margin-bottom:4px}
+.ct{font-weight:700;margin-bottom:10px}
+.ph{display:block;font-size:28px;font-weight:800;letter-spacing:-.01em;color:var(--fg);text-decoration:none;margin-bottom:14px}
+.cp{width:100%;justify-content:center;background:var(--acc);color:#fff}
+.hint{color:var(--mut);font-size:13px;margin:12px 0 0}.hint b{color:var(--fg)}
+.meth{display:grid;gap:10px}
+.pay{width:100%;justify-content:center}
+.pay.alt{background:transparent;color:var(--fg);border:1.5px solid var(--line);box-shadow:none}
+.qrbox{margin-top:16px;text-align:center}
+#qr{display:inline-block;background:#fff;padding:12px;border-radius:14px;min-height:60px}
+.qrbox p{color:var(--mut);font-size:13px;margin:10px 0}
+.app-link{font-size:14px;padding:11px 18px;background:transparent;color:var(--fg);border:1.5px solid var(--line);box-shadow:none}
+.after{display:block;margin-top:16px;text-align:center;color:var(--acc);font-weight:700;font-size:14px;text-decoration:none}
+.note2{color:var(--mut);font-size:12.5px;margin:12px 0 0;text-align:center}
+footer{padding:44px 0 36px;color:var(--mut);font-size:13px;text-align:center}
+.plan.flash{animation:fl 1.4s ease}@keyframes fl{0%{box-shadow:0 0 0 0 var(--acc)}40%{box-shadow:0 0 0 7px rgba(255,77,122,.3)}100%{box-shadow:0 0 0 0 rgba(255,77,122,0)}}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:#1b1620;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;z-index:40;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:860px){.dl3{grid-template-columns:1fr}}
+@media(max-width:760px){
+  .body,.g3,.inst,.plans{grid-template-columns:1fr}
+  .dlc{padding:20px}
+  nav a.h{display:none}
+  section{padding:48px 0 4px}
+}
+</style>
+</head>
+<body>
+<div class="w">
+  <nav>
+    <div class="logo"><span class="mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><defs><clipPath id="navTri"><path d="M15 12 L15 36 L38 24 Z"/></clipPath></defs><g clip-path="url(#navTri)"><g transform="rotate(-20 24 24)"><rect x="-40" y="-62" width="128" height="82.5" fill="#fff"/><rect x="-40" y="22.7" width="128" height="2.6" fill="#fff"/><rect x="-40" y="27.5" width="128" height="34.5" fill="#fff"/></g></g></svg></span>TikTok<b>Cutter</b></div>
+    <div><a class="h" href="#what">Возможности</a><a class="h" href="#how">Как работает</a><a href="#install">Скачать</a><a href="#pricing">Купить</a></div>
+  </nav>
+
+  <header class="hero">
+    <h1>Загрузи длинное видео — получи <em>готовые клипы</em></h1>
+    <p class="lead">TikTok Cutter сам просматривает видео, находит смешные, интересные и полезные моменты и нарезает их в вертикальные клипы для TikTok. А для YouTube есть режим «Монтаж»: почистит вашу запись, добавит субтитры и музыку.</p>
+    <div class="cta">
+      <a class="btn" href="#install"><span class="ic">⬇</span> Скачать приложение</a>
+      <a class="btn ghost" href="#pricing">Купить за 99 ₽</a>
+    </div>
+    <span class="sub">Windows · Android · iPhone</span>
+
+    <div class="app" aria-label="Схематичный вид окна приложения">
+      <div class="bar"><i></i><i></i><i></i><span>TikTok Cutter</span></div>
+      <div class="body">
+        <div>
+          <div class="vid"><div class="play">▶</div></div>
+          <div class="tl" id="tl">
+            <div class="seg f" data-k="0" style="left:8%;width:9%"></div>
+            <div class="seg e" data-k="1" style="left:30%;width:12%"></div>
+            <div class="seg i" data-k="2" style="left:55%;width:8%"></div>
+            <div class="seg f" data-k="3" style="left:78%;width:10%"></div>
+          </div>
+          <div class="legend"><span><b class="f"></b>Смешное</span><span><b class="i"></b>Интересное</span><span><b class="e"></b>Полезное</span></div>
+        </div>
+        <div class="list" id="list">
+          <h4>Найдено клипов: 4</h4>
+          <button class="clip on" data-k="0"><span class="th f"></span><span><strong>Смешной момент</strong><small>0:48 – 1:12</small></span></button>
+          <button class="clip" data-k="1"><span class="th e"></span><span><strong>Полезный совет</strong><small>3:05 – 3:50</small></span></button>
+          <button class="clip" data-k="2"><span class="th i"></span><span><strong>Интересный момент</strong><small>5:30 – 6:02</small></span></button>
+          <button class="clip" data-k="3"><span class="th f"></span><span><strong>Смешной момент</strong><small>7:44 – 8:20</small></span></button>
+          <button class="exp" type="button">Сохранить клипы 9:16</button>
+        </div>
+      </div>
+    </div>
+    <p class="cap">Схематичная иллюстрация интерфейса — нажмите на клип, чтобы увидеть его на шкале времени</p>
+  </header>
+
+  <section id="what">
+    <h2>Что умеет</h2>
+    <p class="s">Три типа моментов, которые стоит выложить в TikTok, — приложение ищет их само. А режим «Монтаж» почистит вашу запись для YouTube.</p>
+    <div class="g3">
+      <div class="card"><div class="d f"></div><h3>Смешное</h3><p>Находит весёлые эпизоды и шутки, которые хорошо заходят в коротких видео.</p></div>
+      <div class="card"><div class="d i"></div><h3>Интересное</h3><p>Выбирает яркие, цепляющие моменты, которые удерживают внимание.</p></div>
+      <div class="card"><div class="d e"></div><h3>Полезное</h3><p>Вырезает познавательные фрагменты: советы, объяснения, факты.</p></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>Как это работает</h2>
+    <p class="s">Три шага — и клипы готовы.</p>
+    <div class="g3">
+      <div class="card"><div class="n">01</div><h3>Добавьте видео</h3><p>Выберите файл с компьютера или вставьте ссылку на YouTube или Twitch.</p></div>
+      <div class="card"><div class="n">02</div><h3>Приложение ищет моменты</h3><p>Оно распознаёт речь и отмечает лучшие фрагменты на шкале времени. Или режет видео подряд на части, или монтирует вашу запись для YouTube: убирает паузы, добавляет субтитры и музыку.</p></div>
+      <div class="card"><div class="n">03</div><h3>Заберите клипы</h3><p>Готовые вертикальные ролики с субтитрами — сразу в TikTok.</p></div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Скачать</h2>
+    <p class="s">Выберите своё устройство. Сама обработка идёт на компьютере — телефон работает как пульт к нему.</p>
+
+    <div class="dl3">
+      <div class="dlc main">
+        <span class="tag">Основная</span>
+        <div class="os">🪟</div>
+        <h3>Windows</h3>
+        <p class="why">Полная программа: распознавание речи, поиск моментов, нарезка 9:16 и субтитры. Ничего доустанавливать не нужно.</p>
+        <a class="btn" href="https://github.com/LORD0962/tiktok-cutter/releases/download/v1.4.3/TikTokCutter-Windows.zip" download><span class="ic">⬇</span> Скачать для ПК</a>
+        <span class="meta">Windows 10/11 · 64-бит · ~195 МБ</span>
+      </div>
+
+      <div class="dlc">
+        <div class="os">🤖</div>
+        <h3>Android</h3>
+        <p class="why">Приложение на телефон: запускает нарезку на компьютере и забирает готовые клипы в галерею. Своя иконка, полный экран.</p>
+        <a class="btn" href="https://github.com/LORD0962/tiktok-cutter/releases/download/v1.4.3/TikTokCutter.apk" download><span class="ic">⬇</span> Скачать для Android</a>
+        <span class="meta">APK · 53 КБ · Android 8+</span>
+      </div>
+
+      <div class="dlc">
+        <div class="os"></div>
+        <h3>iPhone</h3>
+        <p class="why">Ставится из Safari за 15 секунд: иконка на экране «Домой», полный экран, без адресной строки.</p>
+        <button class="btn" id="ios-btn" type="button"><span class="ic">⬇</span> Установить на iPhone</button>
+        <span class="meta">iOS 15+ · без App Store</span>
+      </div>
+    </div>
+
+    <div class="ios-note">
+      <span class="i">ℹ️</span>
+      <div>
+        <b>Почему на iPhone нет файла?</b> Apple не разрешает устанавливать приложения из скачанного файла — это ограничение iOS, а не программы.
+        Официальный способ без App Store: открыть приложение в Safari и добавить его на экран «Домой». Иконка, полный экран и работа в офлайне-интерфейсе — как у обычного приложения.
+      </div>
+    </div>
+
+    <div class="inst">
+      <div class="box">
+        <h3>🪟 Установка на компьютер</h3>
+        <ol>
+          <li><b>Распакуйте</b> архив в любую папку (например, на рабочий стол).</li>
+          <li><b>Запустите</b> <code>TikTokCutter.exe</code> — откроется окно программы.</li>
+          <li><b>Готово:</b> выберите видео и нажмите «Нарезать видео». Модель речи скачается при первом запуске.</li>
+        </ol>
+        <p class="hint">Если Windows покажет «Windows защитил ваш компьютер» — нажмите «Подробнее» → «Выполнить в любом случае». Так бывает у программ без платной цифровой подписи.</p>
+        <div class="req"><span>Windows 10/11</span><span>64-бит</span><span>Интернет при первом запуске</span></div>
+      </div>
+
+      <div class="box">
+        <h3>📱 Установка на телефон</h3>
+        <ol>
+          <li><b>Android:</b> скачайте APK, откройте файл и разрешите установку — иконка появится в меню.</li>
+          <li><b>iPhone:</b> откройте адрес компьютера в Safari → «Поделиться» → «На экран «Домой»».</li>
+          <li><b>Адрес:</b> его показывает программа на компьютере в окне «📱 Телефон».</li>
+        </ol>
+        <div class="req"><span>Android 8+</span><span>iOS 15+</span><span>Одна Wi-Fi сеть</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2>Выберите версию</h2>
+    <p class="s">Две версии TikTok Cutter для Windows.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>TikTok Cutter</h3>
+        <div class="price">99 ₽</div>
+        <ul><li>Поиск смешных, интересных и полезных моментов</li><li>Нарезка в вертикальные клипы для TikTok</li><li>Работает на вашем компьютере</li></ul>
+        <button class="btn buy" data-plan="basic" type="button">Купить за 99 ₽</button>
+      </div>
+      <div class="plan pro">
+        <span class="tag">Pro</span>
+        <h3>TikTok Cutter Pro</h3>
+        <div class="price">199 ₽</div>
+        <ul><li>Всё, что есть в TikTok Cutter</li><li>Расширенные возможности Pro</li></ul>
+        <button class="btn buy" data-plan="pro" type="button">Купить за 199 ₽</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>© TikTok Cutter · Не связано с TikTok и ByteDance</footer>
+</div>
+
+<!-- ---------------------------------------------------- iPhone -->
+<div id="ios" class="modal" role="dialog" aria-modal="true" aria-labelledby="ios-h">
+  <div class="mb">
+    <button class="x" type="button" aria-label="Закрыть" data-close>×</button>
+    <div class="ml">iPhone · iOS 15+</div>
+    <h3 id="ios-h">Установка на iPhone</h3>
+    <ol class="steps-ios">
+      <li>На компьютере запустите программу и нажмите <b>«📱 Телефон»</b> — появится адрес вида <code>http://192.168.0.38:8765/?k=…</code></li>
+      <li>Откройте этот адрес <b>в Safari</b> на iPhone. Именно Safari: в Chrome и других браузерах кнопки добавления нет.</li>
+      <li>Нажмите <b>«Поделиться»</b> <span class="share-ic">⬆</span> внизу экрана.</li>
+      <li>Прокрутите и выберите <b>«На экран «Домой»»</b>, затем <b>«Добавить»</b>.</li>
+      <li>На экране появится иконка <b>TikTok Cutter</b> — открывается на весь экран, как обычное приложение.</li>
+    </ol>
+    <p class="hint">Вне дома телефон не увидит компьютер по Wi-Fi: приложение работает, когда телефон и компьютер в одной сети.</p>
+    <a class="btn" id="ios-copy" href="#install" data-close style="width:100%;justify-content:center;margin-top:16px">Понятно</a>
+  </div>
+</div>
+
+<!-- ---------------------------------------------------- оплата -->
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="mn">
+  <div class="mb">
+    <button class="x" type="button" aria-label="Закрыть">×</button>
+    <div class="ml">Ваш заказ</div>
+    <h3 id="mn"></h3>
+    <div class="tot"><span>К оплате</span><b id="mp"></b></div>
+    <div class="contact">
+      <div class="ct">Напишите сюда для оформления заказа</div>
+      <a class="ph" id="ph"></a>
+      <button class="btn cp" id="cp" type="button">Скопировать номер</button>
+      <p class="hint">В сообщении укажите версию: <b id="mv"></b></p>
+    </div>
+    <div class="meth">
+      <button class="btn pay" data-m="sbp" type="button">Оплатить по СБП (QR)</button>
+      <button class="btn pay alt" data-m="card" type="button">Оплатить картой</button>
+    </div>
+    <div class="qrbox" id="qrbox" hidden>
+      <div id="qr"></div>
+      <p>Наведите камеру на QR или откройте приложение банка</p>
+      <a class="btn app-link" id="sbpapp" target="_blank" rel="noopener">Открыть в приложении банка</a>
+    </div>
+    <a class="after" id="after" target="_blank" rel="noopener" hidden>После оплаты напишите мне, чтобы получить файл →</a>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// Настройки оплаты — вставьте ссылки между кавычками:
+// sbp — ссылка СБП из приложения банка (qr.nspk.ru/...), отдельная на 99 ₽ и на 199 ₽
+// card — страница оплаты картой у платёжного сервиса (ЮKassa, Robokassa и т. д.)
+// contact — куда писать после оплаты, например https://t.me/ваш_ник
+// phone — ваш номер, который увидит покупатель, например "+7 900 123-45-67"
+var PAY = {phone:"", sbp:{basic:"", pro:""}, card:{basic:"", pro:""}, contact:""};
+(function(){
+  var t=document.getElementById("toast"),tm;
+  function say(m){t.textContent=m;t.classList.add("show");clearTimeout(tm);tm=setTimeout(function(){t.classList.remove("show")},2600)}
+
+  /* ---------------- iPhone ---------------- */
+  var ios=document.getElementById("ios");
+  function openIos(){ios.classList.add("show")}
+  function closeIos(){ios.classList.remove("show")}
+  document.getElementById("ios-btn").addEventListener("click",openIos);
+  ios.addEventListener("click",function(e){if(e.target===ios||e.target.hasAttribute("data-close"))closeIos()});
+
+  /* ---------------- оплата ---------------- */
+  var PLANS={basic:{n:"TikTok Cutter",p:"99 ₽"},pro:{n:"TikTok Cutter Pro",p:"199 ₽"}},md=document.getElementById("modal"),cur="basic";
+  function openM(k){cur=k;document.getElementById("mn").textContent=PLANS[k].n;document.getElementById("mp").textContent=PLANS[k].p;document.getElementById("qrbox").hidden=true;document.getElementById("after").hidden=true;fillM(k);md.classList.add("show")}
+  function closeM(){md.classList.remove("show")}
+  function fillM(k){
+    var ph=document.getElementById("ph"),cp=document.getElementById("cp");
+    document.getElementById("mv").textContent=PLANS[k].n+", "+PLANS[k].p;
+    if(PAY.phone){ph.textContent=PAY.phone;ph.href="tel:"+PAY.phone.replace(/[^+\d]/g,"");cp.hidden=false}
+    else{ph.textContent="Номер скоро появится";ph.removeAttribute("href");cp.hidden=true}
+    [].slice.call(md.querySelectorAll(".pay")).forEach(function(b){b.hidden=!PAY[b.dataset.m][k]})
+  }
+  document.getElementById("cp").addEventListener("click",function(){
+    var t=PAY.phone;
+    function ok(){say("Номер скопирован")}
+    function fb(){var ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch(e){say("Не удалось скопировать")}document.body.removeChild(ta)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
+  });
+  [].slice.call(document.querySelectorAll(".buy")).forEach(function(b){b.addEventListener("click",function(){openM(b.dataset.plan)})});
+  md.addEventListener("click",function(e){if(e.target===md||e.target.className==="x")closeM()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeM();closeIos()}});
+  function showAfter(){if(PAY.contact){var a=document.getElementById("after");a.href=PAY.contact;a.hidden=false}}
+  [].slice.call(md.querySelectorAll(".pay")).forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var m=btn.dataset.m,u=PAY[m][cur];
+      if(!u){say(m==="sbp"?"Оплата по СБП пока не подключена":"Оплата картой пока не подключена");return}
+      if(m==="card"){window.open(u,"_blank","noopener");showAfter();return}
+      var q=document.getElementById("qr");q.innerHTML="";
+      if(window.QRCode){try{new QRCode(q,{text:u,width:200,height:200,correctLevel:QRCode.CorrectLevel.M})}catch(x){}}
+      document.getElementById("sbpapp").href=u;document.getElementById("qrbox").hidden=false;showAfter()
+    })
+  });
+
+  /* ---------------- иллюстрация ---------------- */
+  var segs=[].slice.call(document.querySelectorAll(".seg")),clips=[].slice.call(document.querySelectorAll(".clip"));
+  function pick(k){segs.forEach(function(s){s.classList.toggle("on",s.dataset.k===k)});clips.forEach(function(c){c.classList.toggle("on",c.dataset.k===k)})}
+  segs.concat(clips).forEach(function(el){el.addEventListener("click",function(){pick(el.dataset.k)})});
+  pick("0");
+
+  /* ---------------- плавная прокрутка ---------------- */
+  var reduce=false;
+  function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+  function glide(y,done){
+    var from=window.pageYOffset,d=y-from,dur=reduce?0:Math.min(1500,Math.max(800,Math.abs(d)*.7)),st=null;
+    if(!dur||!d){window.scrollTo(0,y);if(done)done();return}
+    function step(ts){if(st===null)st=ts;var p=Math.min(1,(ts-st)/dur);window.scrollTo(0,from+d*ease(p));if(p<1)requestAnimationFrame(step);else if(done)done()}
+    requestAnimationFrame(step)
+  }
+  [].slice.call(document.querySelectorAll('a[href^="#"]')).forEach(function(a){
+    a.addEventListener("click",function(e){
+      var sec=document.querySelector(a.getAttribute("href"));if(!sec)return;
+      e.preventDefault();
+      var card=sec.querySelector(".plans"),tg=card||sec.querySelector("h2")||sec,r=tg.getBoundingClientRect();
+      var pad=card?Math.max(24,(window.innerHeight-r.height)/2):24;
+      var after=function(){if(card){[].slice.call(card.children).forEach(function(c){c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash")})}};
+      if(card&&card.animate&&!reduce)card.animate([{opacity:.25,transform:"translateY(36px) scale(.97)"},{opacity:1,transform:"none"}],{duration:1000,easing:"cubic-bezier(.2,.7,.2,1)"});
+      var se=document.scrollingElement||document.documentElement;
+      if(se.scrollHeight>window.innerHeight+20){glide(Math.max(0,r.top+window.pageYOffset-pad),after)}
+      else{tg.scrollIntoView({behavior:reduce?"auto":"smooth",block:card?"center":"start"});setTimeout(after,900)}
+    })
+  });
+
+  /* ---------------- подсказка под платформу ---------------- */
+  var ua=navigator.userAgent||"";
+  var isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  var isAndroid=/Android/.test(ua);
+  if(isIOS){
+    var b=document.getElementById("ios-btn");
+    if(b){b.innerHTML='<span class="ic">⬇</span> Установить на этот iPhone'}
+  }
+  if(isAndroid){
+    var a=document.querySelector('a[href$="TikTokCutter.apk"]');
+    if(a){a.innerHTML='<span class="ic">⬇</span> Скачать на этот телефон'}
+  }
+})();
+</script>
+</body>
+</html>
